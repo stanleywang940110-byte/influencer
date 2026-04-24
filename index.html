@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流量焦慮：網紅生存戰</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="device">
+        <!-- 狀態列 -->
+        <header class="status-bar">
+            <div class="user-info">
+                <div class="avatar"><div class="story-ring"></div><img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=b6e3f4" alt="avatar"></div>
+                <div class="username">influencer_鸭</div>
+            </div>
+            <div class="days-left">Day <span id="day-counter">1</span> / 30</div>
+            <div class="settings-btn">⋯</div>
+        </header>
+
+        <!-- 演算法趨勢跑馬燈 -->
+        <div class="trend-bar">
+            <span class="trend-icon">📈</span>
+            <span id="trend-text">近期演算法偏好：尚未抓到趨勢</span>
+        </div>
+
+        <!-- 數值儀表板 -->
+        <section class="dashboard">
+            <div class="dashboard-top">
+                <div class="stat-card">
+                    <span class="label">粉絲數 Followers</span>
+                    <span class="value followers" id="val-followers">1,200</span>
+                </div>
+                <div class="stat-card money-card">
+                    <span class="label">廣告與業配收入</span>
+                    <span class="value money" id="val-money">$0</span>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="label">💖 心理防線</span>
+                    <div class="progress-bar"><div class="fill heart" id="bar-mental"></div></div>
+                </div>
+                <div class="stat-item">
+                    <span class="label">💡 靈感值</span>
+                    <div class="progress-bar"><div class="fill idea" id="bar-idea"></div></div>
+                </div>
+                <div class="stat-item energy-container">
+                    <span class="label">⚡ 行動力</span>
+                    <div class="energy-dots" id="energy-dots">
+                        <span class="dot active"></span><span class="dot active"></span><span class="dot active"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 遊戲互動區：根據狀態切換 -->
+        <main class="feed-area" id="feed-area">
+            <div class="notification-overlay" id="notification-area"></div>
+            
+            <div class="action-panel" id="action-panel">
+                <h3 class="panel-title">今日企劃 (剩餘 <span id="energy-text">3</span> 點)</h3>
+                <div class="action-list">
+                    <button class="action-btn outline" id="btn-surf">
+                        <div class="icon">📱</div>
+                        <div class="text">
+                            <h4>滑 IG 找靈感</h4>
+                            <p>消耗 1 ⚡ | +靈感 但高機率焦慮</p>
+                        </div>
+                    </button>
+                    <button class="action-btn ig-gradient" id="btn-post-trend">
+                        <div class="icon">🔥</div>
+                        <div class="text">
+                            <h4>拍攝：跟風迷因 Reels</h4>
+                            <p>消耗 1 ⚡, 需 15 💡 | 流量保證，扣除防線</p>
+                        </div>
+                    </button>
+                    <button class="action-btn dark-gradient" id="btn-post-passion">
+                        <div class="icon">🎨</div>
+                        <div class="text">
+                            <h4>拍攝：真心熱愛的企劃</h4>
+                            <p>消耗 1 ⚡, 需 25 💡 | 流量隨機，增加防線</p>
+                        </div>
+                    </button>
+                    <button class="action-btn calm" id="btn-rest">
+                        <div class="icon">🛌</div>
+                        <div class="text">
+                            <h4>停更一天 (Touch Grass)</h4>
+                            <p>消耗 1 ⚡ | 恢復心理防線，但會微幅掉粉</p>
+                        </div>
+                    </button>
+                    <button class="action-btn outline btn-shop" id="btn-open-shop">
+                        <div class="icon">🛍️</div>
+                        <div class="text">
+                            <h4>開啟紓壓商店</h4>
+                            <p>花費收入，購買設備或療癒身心</p>
+                        </div>
+                    </button>
+                    <button class="action-btn outline end-day" id="btn-end-day">
+                        <div class="text">
+                            <h4>🌙 結束今天</h4>
+                            <p>進入隔天，恢復所有行動力</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- 下方導覽列 -->
+        <nav class="bottom-nav">
+            <span class="nav-item active">🏠</span>
+            <span class="nav-item">🔍</span>
+            <span class="nav-item">🎬</span>
+            <span class="nav-item">❤️</span>
+            <span class="nav-item avatar-small"><img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=b6e3f4"></span>
+        </nav>
+
+        <!-- 結局彈窗 -->
+        <div class="modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2 id="ending-title">結局</h2>
+                <img id="ending-img" src="" alt="ending" class="ending-img">
+                <p id="ending-desc">描述</p>
+                <div class="ending-stats">
+                    <p>最終粉絲數：<span id="end-followers">0</span></p>
+                    <p>生存天數：<span id="end-days">0</span> / 30</p>
+                </div>
+                <button class="restart-btn" id="btn-restart">重新挑戰</button>
+            </div>
+        </div>
+
+        <!-- 突發事件彈窗 -->
+        <div class="modal" id="event-modal">
+            <div class="modal-content event-content">
+                <h2 id="event-title">突發狀況！</h2>
+                <div class="event-icon" id="event-icon">⚠️</div>
+                <p id="event-desc">描述文字</p>
+                <div class="event-choices">
+                    <button class="event-btn confirm" id="btn-event-yes">接受</button>
+                    <button class="event-btn cancel" id="btn-event-no">視而不見</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商店彈窗 -->
+        <div class="modal" id="shop-modal">
+            <div class="modal-content shop-content">
+                <div class="shop-header">
+                    <h2>🛒 紓壓商店</h2>
+                    <button class="close-btn" id="btn-close-shop">✕</button>
+                </div>
+                <p class="money-display">您的餘額：<span id="shop-money-display" class="highlight-money">$0</span></p>
+                <div class="shop-list">
+                    <button class="shop-item" id="buy-coffee">
+                        <span class="icon">☕</span>
+                        <div class="info">
+                            <h4>網美咖啡</h4>
+                            <p>+1 ⚡, 些許防線</p>
+                        </div>
+                        <span class="price">$50</span>
+                    </button>
+                    <button class="shop-item" id="buy-therapy">
+                        <span class="icon">🛋️</span>
+                        <div class="info">
+                            <h4>心理諮商</h4>
+                            <p>心理防線回滿</p>
+                        </div>
+                        <span class="price">$500</span>
+                    </button>
+                    <button class="shop-item" id="buy-camera">
+                        <span class="icon">📷</span>
+                        <div class="info">
+                            <h4>升級拍攝設備</h4>
+                            <p>永久提昇影片流量！</p>
+                        </div>
+                        <span class="price">$1,000</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
